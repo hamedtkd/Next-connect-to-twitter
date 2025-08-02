@@ -7,14 +7,11 @@ export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session?.accessToken) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session?.accessToken || !session?.accessSecret) {
+    return NextResponse.json({ error: "Unauthorized or missing accessSecret" }, { status: 401 });
   }
-  console.log(req, "req");
-  console.dir(req, { depth: null });
   // Parse multipart form data
   const formData = await req.formData();
-  console.log(formData);
   const text = formData.get("text");
   const inReplyToId = formData.get("inReplyToId");
   const images = formData.getAll("images"); // array of File/Blob
@@ -23,7 +20,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing tweet text" }, { status: 400 });
   }
 
-  const client = new TwitterApi(session.accessToken as string);
+  const client = new TwitterApi({
+    appKey: process.env.TWITTER_CLIENT_ID!,
+    appSecret: process.env.TWITTER_CLIENT_SECRET!,
+    accessToken: session.accessToken,
+    accessSecret: session.accessSecret,
+  });
   let media_ids: string[] = [];
   // Upload images to Twitter (max 4)
   if (images && images.length > 0) {
