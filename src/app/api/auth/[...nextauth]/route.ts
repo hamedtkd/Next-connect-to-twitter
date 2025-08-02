@@ -1,13 +1,16 @@
-import NextAuth from "next-auth";
+import NextAuth, { NextAuthOptions } from "next-auth";
 import TwitterProvider from "next-auth/providers/twitter";
 
-const handler = NextAuth({
+export const authOptions: NextAuthOptions = {
   providers: [
     TwitterProvider({
       clientId: process.env.TWITTER_CLIENT_ID!,
       clientSecret: process.env.TWITTER_CLIENT_SECRET!,
-      version: "2.0"
-    })
+      version: "2.0",
+      authorization: {
+        params: { scope: "tweet.read tweet.write users.read offline.access" },
+      },
+    }),
   ],
   callbacks: {
     async jwt({ token, account }) {
@@ -21,6 +24,9 @@ const handler = NextAuth({
       return session;
     },
   },
-});
+  secret: process.env.NEXTAUTH_SECRET,
+};
+
+const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };
