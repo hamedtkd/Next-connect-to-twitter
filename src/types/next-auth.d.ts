@@ -8,9 +8,15 @@ declare module "next-auth" {
   interface Session {
     accessToken: string;
     accessSecret?: string;
+    user: {
+      id: string;
+    };
   }
   interface JWT {
     accessToken: string;
     accessSecret?: string;
+    user: {
+      id: string;
+    };
   }
 }
