@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useSession, signIn, signOut } from 'next-auth/react';
-import { Button } from '@/components/ui/button';
-import { NavLink } from './telegram/NavLink';
+import { useSession, signIn, signOut } from "next-auth/react";
+import { Button } from "@/components/ui/button";
+import { NavLink } from "./telegram/NavLink";
 
 export function NavBar() {
   const { data: session } = useSession();
@@ -15,9 +15,10 @@ export function NavBar() {
           <nav className="hidden md:flex items-center space-x-1">
             <NavLink href="/">Home</NavLink>
             <NavLink href="/telegram-dashboard">Telegram Dashboard</NavLink>
+            <NavLink href="/eitaa-dashboard">Eitaa Dashboard</NavLink>
           </nav>
         </div>
-        
+
         <div className="flex items-center space-x-4">
           {session ? (
             <>

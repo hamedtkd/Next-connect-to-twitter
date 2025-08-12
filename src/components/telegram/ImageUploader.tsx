@@ -7,9 +7,10 @@ import { ImageIcon, Upload, X } from 'lucide-react';
 interface ImageUploaderProps {
   chatId: string;
   onUploadComplete?: () => void;
+  fetchUrl: string;
 }
 
-export function ImageUploader({ chatId, onUploadComplete }: ImageUploaderProps) {
+export function ImageUploader({ chatId, onUploadComplete ,fetchUrl}: ImageUploaderProps) {
   const [files, setFiles] = useState<File[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [caption, setCaption] = useState('');
@@ -52,8 +53,8 @@ export function ImageUploader({ chatId, onUploadComplete }: ImageUploaderProps) 
       formData.append('photos', file);
     });
 
-    try {
-      const response = await fetch('/api/telegram/send-photos', {
+    try { 
+      const response = await fetch(fetchUrl, {
         method: 'POST',
         body: formData,
       });
