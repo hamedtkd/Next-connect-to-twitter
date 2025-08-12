@@ -50,14 +50,16 @@ function TwitterUserInfo() {
 }
 
 export default function Home() {
-  // اگر بخواهیم وضعیت سشن را داشته باشیم
   const { data: session } = useSession();
-  console.log(session);
+ 
 
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
         <div className="flex gap-4 items-center flex-col sm:flex-row">
+         
+        {!session?.accessToken &&
+
           <Button
             variant="outline"
             className="w-full sm:w-auto"
@@ -77,6 +79,7 @@ export default function Home() {
           >
             ورود با توییتر
           </Button>
+          }
         </div>
 
         {/* User Info - Only show if logged in */}

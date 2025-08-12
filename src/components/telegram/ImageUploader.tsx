@@ -1,5 +1,3 @@
-'use client';
-
 import { useState, useRef, ChangeEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,6 +20,18 @@ export function ImageUploader({ chatId, onUploadComplete }: ImageUploaderProps) 
       const newFiles = Array.from(e.target.files);
       setFiles(prev => [...prev, ...newFiles]);
     }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (e.dataTransfer.files) {
+      const newFiles = Array.from(e.dataTransfer.files);
+      setFiles(prev => [...prev, ...newFiles]);
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
   };
 
   const removeFile = (index: number) => {
@@ -83,7 +93,11 @@ export function ImageUploader({ chatId, onUploadComplete }: ImageUploaderProps) 
             />
           </div>
 
-          <div className="border-2 border-dashed rounded-lg p-6 text-center">
+          <div
+            className="border-2 border-dashed rounded-lg p-6 text-center"
+            onDrop={handleDrop}
+            onDragOver={handleDragOver}
+          >
             <div className="flex flex-col items-center justify-center space-y-2">
               <Upload className="h-10 w-10 text-muted-foreground" />
               <div className="text-sm text-muted-foreground">
