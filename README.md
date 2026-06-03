@@ -38,3 +38,43 @@ src/
   components/     Reusable UI components
   lib/            Shared utilities and API helpers
 public/           Static assets
+```
+## Environment Variables
+
+Create a .env.local file based on .env.example.
+```
+NEXTAUTH_SECRET=
+NEXTAUTH_URL=
+
+TWITTER_CLIENT_ID=
+TWITTER_CLIENT_SECRET=
+
+LINKEDIN_CLIENT_ID=
+LINKEDIN_CLIENT_SECRET=
+
+TELEGRAM_BOT_TOKEN=
+```
+Only add the variables needed for the platforms you want to test.
+
+## Getting Started
+```
+npm install
+npm run dev
+```
+
+Open:
+```
+http://localhost:3000
+```
+
+## What I Built
+-Designed and implemented a social publishing dashboard with Next.js App Router.
+-Built API routes for integrating with external social platforms.
+-Created reusable post creation and dashboard UI components.
+-Implemented authenticated social publishing flows.
+-Worked on media preview, dashboard pages, and API-driven UI states.
+
+ 
+## Notes
+
+This project is a portfolio/demo implementation of a social publishing dashboard and may require valid API credentials for full platform integration.
