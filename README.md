@@ -68,11 +68,11 @@ http://localhost:3000
 ```
 
 ## What I Built
--Designed and implemented a social publishing dashboard with Next.js App Router.
--Built API routes for integrating with external social platforms.
--Created reusable post creation and dashboard UI components.
--Implemented authenticated social publishing flows.
--Worked on media preview, dashboard pages, and API-driven UI states.
+- Designed and implemented a social publishing dashboard with Next.js App Router.
+- Built API routes for integrating with external social platforms.
+- Created reusable post creation and dashboard UI components.
+- Implemented authenticated social publishing flows.
+- Worked on media preview, dashboard pages, and API-driven UI states.
 
  
 ## Notes
